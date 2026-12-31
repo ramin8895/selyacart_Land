@@ -1,4 +1,27 @@
 import type { ReactNode } from 'react';
-import '../globals.css';
-export function generateStaticParams(){return ['en','fa','ar','ku'].map(locale=>({locale}));}
-export default async function Layout({children,params}:{children:ReactNode;params:Promise<{locale:string}>}){const {locale}=await params;return <html lang={locale} dir={['fa','ar','ku'].includes(locale)?'rtl':'ltr'}><body>{children}</body></html>}
+
+const supportedLocales = ['en', 'fa', 'ar', 'ku'] as const;
+
+export function generateStaticParams() {
+  return supportedLocales.map((locale) => ({ locale }));
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale: requestedLocale } = await params;
+  const locale = supportedLocales.includes(requestedLocale as (typeof supportedLocales)[number])
+    ? requestedLocale
+    : 'en';
+  const direction = ['fa', 'ar', 'ku'].includes(locale) ? 'rtl' : 'ltr';
+
+  return (
+    <div lang={locale} dir={direction} className={direction === 'rtl' ? 'locale-shell rtl' : 'locale-shell'}>
+      {children}
+    </div>
+  );
+}

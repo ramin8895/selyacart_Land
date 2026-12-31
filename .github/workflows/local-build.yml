@@ -28,26 +28,25 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        shell: powershell
+        shell: cmd
         run: |
           npm install
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
 
       - name: Build Next.js app and save report
         id: build
-        shell: powershell
+        shell: cmd
         run: |
-          $ErrorActionPreference = 'Continue'
-          $log = Join-Path $env:RUNNER_TEMP 'selyacart-build.log'
-          "SelyaCart local build report" | Set-Content -Path $log
-          "Commit: $env:GITHUB_SHA" | Add-Content -Path $log
-          "Runner: $env:COMPUTERNAME" | Add-Content -Path $log
-          "Started (UTC): $([DateTime]::UtcNow.ToString('o'))" | Add-Content -Path $log
-          npm run build *>&1 | Tee-Object -FilePath $log -Append
-          $code = $LASTEXITCODE
-          "Exit code: $code" | Add-Content -Path $log
-          "Finished (UTC): $([DateTime]::UtcNow.ToString('o'))" | Add-Content -Path $log
-          exit $code
+          set "LOG=%RUNNER_TEMP%\selyacart-build.log"
+          echo SelyaCart local build report> "%LOG%"
+          echo Commit: %GITHUB_SHA%>> "%LOG%"
+          echo Runner: %COMPUTERNAME%>> "%LOG%"
+          echo Started UTC: %DATE% %TIME%>> "%LOG%"
+          call npm run build >> "%LOG%" 2>&1
+          set "BUILD_EXIT=%ERRORLEVEL%"
+          echo Exit code: %BUILD_EXIT%>> "%LOG%"
+          echo Finished UTC: %DATE% %TIME%>> "%LOG%"
+          exit /b %BUILD_EXIT%
 
       - name: Upload build report
         if: always()

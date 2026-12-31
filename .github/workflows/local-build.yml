@@ -28,14 +28,14 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        shell: pwsh
+        shell: powershell
         run: |
           npm install
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build Next.js app and save report
         id: build
-        shell: pwsh
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Continue'
           $log = Join-Path $env:RUNNER_TEMP 'selyacart-build.log'
@@ -47,7 +47,6 @@ jobs:
           $code = $LASTEXITCODE
           "Exit code: $code" | Add-Content -Path $log
           "Finished (UTC): $([DateTime]::UtcNow.ToString('o'))" | Add-Content -Path $log
-          "build_exit_code=$code" >> $env:GITHUB_OUTPUT
           exit $code
 
       - name: Upload build report

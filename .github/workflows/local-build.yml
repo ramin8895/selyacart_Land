@@ -1,0 +1,61 @@
+name: SelyaCart - Windows local build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selyacart-windows-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build on Windows 11
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build Next.js app and save report
+        id: build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $log = Join-Path $env:RUNNER_TEMP 'selyacart-build.log'
+          "SelyaCart local build report" | Set-Content -Path $log
+          "Commit: $env:GITHUB_SHA" | Add-Content -Path $log
+          "Runner: $env:COMPUTERNAME" | Add-Content -Path $log
+          "Started (UTC): $([DateTime]::UtcNow.ToString('o'))" | Add-Content -Path $log
+          npm run build *>&1 | Tee-Object -FilePath $log -Append
+          $code = $LASTEXITCODE
+          "Exit code: $code" | Add-Content -Path $log
+          "Finished (UTC): $([DateTime]::UtcNow.ToString('o'))" | Add-Content -Path $log
+          "build_exit_code=$code" >> $env:GITHUB_OUTPUT
+          exit $code
+
+      - name: Upload build report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selyacart-windows-build-report
+          path: ${{ runner.temp }}/selyacart-build.log
+          if-no-files-found: ignore
+          retention-days: 14

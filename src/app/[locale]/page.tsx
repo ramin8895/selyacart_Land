@@ -8,7 +8,7 @@ import Logo from '@/components/Logo';
 
 const copy = {
   en: {
-    navFeatures: 'Features', navHow: 'How it works', navFaq: 'FAQ', navCta: 'Get started',
+    navFeatures: 'Features', navHow: 'How it works', navFaq: 'FAQ', navPricing: 'Pricing', navCta: 'Get started',
     eyebrow: 'THE COMMERCE PLATFORM BUILT FOR WHAT’S NEXT',
     title: 'Your next big idea deserves', titleAccent: 'a bigger storefront.',
     subtitle: 'Create a beautiful online store, bring your operations together, and give every customer a smoother way to shop — all in one place.',
@@ -42,7 +42,9 @@ const copy = {
       ['What is SelyaCart?', 'SelyaCart is an online commerce platform concept designed to help businesses create and manage their online stores from one place.'],
       ['Do I need technical experience?', 'The experience is being designed to make store setup and everyday management approachable, without requiring you to build a website from scratch.'],
       ['Can I manage products and orders?', 'Product and order management are core parts of the SelyaCart experience. The exact tools available will depend on the product release.'],
-      ['Which languages are supported?', 'This landing page is available in English, Persian, Arabic, and Kurdish. Storefront language capabilities will be announced as the platform develops.']
+      ['Which languages are supported?', 'This landing page is available in English, Persian, Arabic, and Kurdish. Storefront language capabilities will be announced as the platform develops.'],
+      ['What does the Free plan include?', 'The current pricing proposal includes a storefront, order intake, up to 10 products, and a 2% SelyaCart fee on eligible orders.'],
+      ['Are payment processing fees included?', 'No. Fees charged by payment providers, such as Stripe or PayPal, are separate from the SelyaCart transaction fee.']
     ],
     ctaEyebrow: 'READY WHEN YOU ARE', ctaTitle: 'Make room for your next chapter in commerce.',
     ctaText: 'Build your store around the way you want to do business.', ctaButton: 'Explore SelyaCart',
@@ -51,7 +53,7 @@ const copy = {
     copyright: 'All rights reserved.', note: 'Illustrative dashboard preview'
   },
   fa: {
-    navFeatures: 'امکانات', navHow: 'نحوه کار', navFaq: 'سؤالات', navCta: 'شروع کنید',
+    navFeatures: 'امکانات', navHow: 'نحوه کار', navFaq: 'سؤالات', navPricing: 'قیمت‌ها', navCta: 'شروع کنید',
     eyebrow: 'پلتفرم تجارت آنلاین برای قدم بعدی کسب‌وکار شما',
     title: 'ایده بزرگ بعدی شما،', titleAccent: 'فروشگاهی بزرگ‌تر می‌خواهد.',
     subtitle: 'فروشگاهی زیبا بسازید، مدیریت کسب‌وکارتان را یکپارچه کنید و تجربه خرید روان‌تری برای مشتریان فراهم کنید؛ همه در یک پلتفرم.',
@@ -85,7 +87,9 @@ const copy = {
       ['سلیاکارت چیست؟', 'سلیاکارت یک پلتفرم تجارت آنلاین است که با هدف کمک به کسب‌وکارها برای ساخت و مدیریت فروشگاه اینترنتی از یک مکان طراحی می‌شود.'],
       ['آیا به دانش فنی نیاز دارم؟', 'تجربه کاربری با هدف ساده‌تر کردن راه‌اندازی و مدیریت روزمره طراحی می‌شود؛ بدون اینکه لازم باشد وب‌سایت را از ابتدا کدنویسی کنید.'],
       ['آیا می‌توانم محصولات و سفارش‌ها را مدیریت کنم؟', 'مدیریت محصولات و سفارش‌ها از بخش‌های اصلی تجربه سلیاکارت هستند. ابزارهای دقیق با انتشار محصول مشخص خواهند شد.'],
-      ['چه زبان‌هایی پشتیبانی می‌شوند؟', 'این صفحه به زبان‌های انگلیسی، فارسی، عربی و کردی در دسترس است. قابلیت‌های زبانی فروشگاه‌ها هم‌زمان با توسعه پلتفرم اعلام می‌شوند.']
+      ['چه زبان‌هایی پشتیبانی می‌شوند؟', 'این صفحه به زبان‌های انگلیسی، فارسی، عربی و کردی در دسترس است. قابلیت‌های زبانی فروشگاه‌ها هم‌زمان با توسعه پلتفرم اعلام می‌شوند.'],
+      ['پلن رایگان چه امکاناتی دارد؟', 'طبق پیشنهاد فعلی قیمت‌گذاری، پلن رایگان شامل فروشگاه آنلاین، دریافت سفارش، حداکثر ۱۰ محصول و ۲٪ کارمزد سلیاکارت برای سفارش‌های مشمول است.'],
+      ['آیا کارمزد درگاه پرداخت هم شامل این مبلغ است؟', 'خیر. هزینه‌ای که شرکت ارائه‌دهنده درگاه پرداخت، مانند Stripe یا PayPal، دریافت می‌کند جدا از کارمزد سلیاکارت است.']
     ],
     ctaEyebrow: 'هر زمان آماده بودید', ctaTitle: 'برای فصل تازه‌ای از تجارت آنلاین آماده شوید.',
     ctaText: 'فروشگاهتان را متناسب با شیوه کسب‌وکارتان بسازید.', ctaButton: 'آشنایی با سلیاکارت',
@@ -94,7 +98,7 @@ const copy = {
     copyright: 'تمامی حقوق محفوظ است.', note: 'پیش‌نمایش نمایشی داشبورد'
   },
   ar: {
-    navFeatures: 'المزايا', navHow: 'كيف يعمل', navFaq: 'الأسئلة', navCta: 'ابدأ الآن',
+    navFeatures: 'المزايا', navHow: 'كيف يعمل', navFaq: 'الأسئلة', navPricing: 'الأسعار', navCta: 'ابدأ الآن',
     eyebrow: 'منصة تجارة إلكترونية لخطوتك القادمة',
     title: 'فكرتك الكبيرة تستحق', titleAccent: 'متجراً أكبر.',
     subtitle: 'أنشئ متجراً إلكترونياً جميلاً، واجمع أعمالك في مساحة واحدة، وامنح عملاءك تجربة تسوق أكثر سهولة.',
@@ -128,7 +132,9 @@ const copy = {
       ['ما هو SelyaCart؟', 'SelyaCart منصة تجارة إلكترونية قيد التطوير، تهدف إلى مساعدة الأعمال على إنشاء متاجرها وإدارتها من مكان واحد.'],
       ['هل أحتاج إلى خبرة تقنية؟', 'يُصمم SelyaCart لتسهيل إعداد المتجر وإدارته يومياً دون الحاجة إلى بناء موقع من الصفر.'],
       ['هل يمكنني إدارة المنتجات والطلبات؟', 'تُعد إدارة المنتجات والطلبات من الأجزاء الأساسية في تجربة SelyaCart، وستتحدد الأدوات المتاحة مع إصدار المنصة.'],
-      ['ما اللغات المدعومة؟', 'هذه الصفحة متاحة بالإنجليزية والفارسية والعربية والكردية. وسيتم الإعلان عن لغات المتاجر مع تطور المنصة.']
+      ['ما اللغات المدعومة؟', 'هذه الصفحة متاحة بالإنجليزية والفارسية والعربية والكردية. وسيتم الإعلان عن لغات المتاجر مع تطور المنصة.'],
+      ['ماذا تتضمن الخطة المجانية؟', 'يتضمن مقترح الأسعار الحالي متجراً إلكترونياً واستقبال الطلبات وما يصل إلى 10 منتجات ورسماً بنسبة 2% على الطلبات المؤهلة.'],
+      ['هل تشمل الرسوم تكاليف معالجة الدفع؟', 'لا. رسوم مزودي الدفع مثل Stripe أو PayPal منفصلة عن رسوم معاملات SelyaCart.']
     ],
     ctaEyebrow: 'عندما تكون مستعداً', ctaTitle: 'افتح فصلاً جديداً في تجارتك الإلكترونية.',
     ctaText: 'أنشئ متجرك بالطريقة التي تناسب أعمالك.', ctaButton: 'اكتشف SelyaCart',
@@ -137,7 +143,7 @@ const copy = {
     copyright: 'جميع الحقوق محفوظة.', note: 'معاينة توضيحية للوحة التحكم'
   },
   ku: {
-    navFeatures: 'تایبەتمەندییەکان', navHow: 'چۆن کار دەکات', navFaq: 'پرسیارەکان', navCta: 'دەست پێبکە',
+    navFeatures: 'تایبەتمەندییەکان', navHow: 'چۆن کار دەکات', navFaq: 'پرسیارەکان', navPricing: 'نرخەکان', navCta: 'دەست پێبکە',
     eyebrow: 'پلاتفۆرمی بازرگانی ئۆنلاین بۆ هەنگاوی داهاتووت',
     title: 'بیرۆکە گەورەکەت شایەنی', titleAccent: 'فرۆشگایەکی گەورەترە.',
     subtitle: 'فرۆشگایەکی جوان دروست بکە، کارەکانت لە یەک شوێن کۆبکەرەوە و ئەزموونێکی ئاسانتر بۆ کڕیارەکانت دابین بکە.',
@@ -171,7 +177,9 @@ const copy = {
       ['سلیاکارت چییە؟', 'سلیاکارت پلاتفۆرمێکی بازرگانی ئۆنلاینە کە بۆ یارمەتیدانی کاروبارەکان لە دروستکردن و بەڕێوەبردنی فرۆشگای ئۆنلاین لە یەک شوێن دیزاین دەکرێت.'],
       ['ئایا شارەزایی تەکنیکی پێویستە؟', 'ئەزموونەکە بۆ ئاسانکردنی دامەزراندن و بەڕێوەبردنی ڕۆژانە دادەڕێژرێت، بەبێ ئەوەی پێویستت بە دروستکردنی ماڵپەڕ لە سفرەوە هەبێت.'],
       ['دەتوانم بەرهەم و داواکاری بەڕێوەببەم؟', 'بەڕێوەبردنی بەرهەم و داواکاری بەشێکی سەرەکی ئەزموونی سلیاکارتن. ئامرازە وردەکان لەگەڵ بڵاوکردنەوەی پلاتفۆرم دیاری دەکرێن.'],
-      ['کام زمانەکان پشتگیری دەکرێن؟', 'ئەم پەڕەیە بە ئینگلیزی، فارسی، عەرەبی و کوردی بەردەستە. تواناکانی زمان بۆ فرۆشگاکان لەگەڵ گەشەی پلاتفۆرم ڕادەگەیەنرێن.']
+      ['کام زمانەکان پشتگیری دەکرێن؟', 'ئەم پەڕەیە بە ئینگلیزی، فارسی، عەرەبی و کوردی بەردەستە. تواناکانی زمان بۆ فرۆشگاکان لەگەڵ گەشەی پلاتفۆرم ڕادەگەیەنرێن.'],
+      ['پلانی بەخۆڕایی چی لەخۆدەگرێت؟', 'بەپێی پێشنیاری ئێستای نرخدانان، پلانی بەخۆڕایی فرۆشگای ئۆنلاین، وەرگرتنی داواکاری، تا ١٠ بەرهەم و ٢٪ کرێی SelyaCart بۆ داواکارییە شایستەکان لەخۆدەگرێت.'],
+      ['ئایا کرێی پرۆسێسکردنی پارەدان لەخۆدەگرێت؟', 'نەخێر. کرێی دابینکەرانی پارەدان وەک Stripe یان PayPal جیاوازە لە کرێی مامەڵەی SelyaCart.']
     ],
     ctaEyebrow: 'کاتێک ئامادە بیت', ctaTitle: 'بۆ قۆناغێکی نوێی بازرگانی ئۆنلاین ئامادە بە.',
     ctaText: 'فرۆشگاکەت بە شێوەیەک دروست بکە کە لەگەڵ کاروبارەکەت بگونجێت.', ctaButton: 'سلیاکارت بناسە',
@@ -201,6 +209,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <a href="#features">{t.navFeatures}</a>
             <a href="#how-it-works">{t.navHow}</a>
             <a href="#faq">{t.navFaq}</a>
+            <Link href={`/${locale}/pricing`}>{t.navPricing}</Link>
           </div>
           <div className="nav-actions">
             <div className="language-switch" aria-label="Choose language">
@@ -267,9 +276,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
       <section className="faq-section" id="faq"><div className="container section"><div className="section-heading"><span className="section-eyebrow">{t.faqEyebrow}</span><h2>{t.faqTitle}</h2></div><div className="faq-list">{t.faqs.map(([question, answer]) => <details className="faq-item" key={question}><summary>{question}<ChevronDown size={18} /></summary><p>{answer}</p></details>)}</div></div></section>
 
-      <section className="cta-section container" id="get-started"><div className="cta-panel"><div className="cta-orb" /><div className="cta-content"><span className="section-eyebrow">{t.ctaEyebrow}</span><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p><a className="button button-light" href="#top">{t.ctaButton}<ArrowUpRight size={17} /></a></div><div className="cta-decoration"><WalletCards size={88} strokeWidth={1} /><Globe2 size={54} strokeWidth={1} /></div></div></section>
+      <section className="cta-section container" id="get-started"><div className="cta-panel"><div className="cta-orb" /><div className="cta-content"><span className="section-eyebrow">{t.ctaEyebrow}</span><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p><a className="button button-light" href="#top">{t.ctaButton}<ArrowUpRight size={17} /></a><Link className="cta-pricing-link" href={`/${locale}/pricing`}>{t.navPricing}<ArrowRight size={15} /></Link></div><div className="cta-decoration"><WalletCards size={88} strokeWidth={1} /><Globe2 size={54} strokeWidth={1} /></div></div></section>
 
-      <footer className="footer"><div className="container footer-main"><div className="footer-brand"><Link className="brand" href={`/${locale}`}><Logo /><span>Selya<span className="brand-accent">Cart</span></span></Link><p>{t.footerLine}</p></div><div className="footer-links"><div><b>{t.footerProduct}</b><a href="#features">{t.navFeatures}</a><a href="#how-it-works">{t.navHow}</a><a href="#faq">{t.navFaq}</a></div><div><b>{t.footerCompany}</b><a href="#top">{t.footerTop}</a><a href="#get-started">{t.navCta}</a></div></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} SelyaCart. {t.copyright}</span><span>Made for commerce <Headset size={14} /></span></div></footer>
+      <footer className="footer"><div className="container footer-main"><div className="footer-brand"><Link className="brand" href={`/${locale}`}><Logo /><span>Selya<span className="brand-accent">Cart</span></span></Link><p>{t.footerLine}</p></div><div className="footer-links"><div><b>{t.footerProduct}</b><a href="#features">{t.navFeatures}</a><a href="#how-it-works">{t.navHow}</a><a href="#faq">{t.navFaq}</a><Link href={`/${locale}/pricing`}>{t.navPricing}</Link></div><div><b>{t.footerCompany}</b><a href="#top">{t.footerTop}</a><a href="#get-started">{t.navCta}</a></div></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} SelyaCart. {t.copyright}</span><span>Made for commerce <Headset size={14} /></span></div></footer>
     </main>
   );
 }

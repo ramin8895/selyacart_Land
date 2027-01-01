@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { notFound, type Metadata } from 'next';
 import FeaturesPage, { featureSlugs, type FeatureSlug } from './FeaturesPage';
 
 const baseUrl = 'https://selyacart.com';
@@ -125,7 +125,9 @@ export default async function FeatureRoute({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale: requestedLocale, slug: requestedSlug } = await params;
-  const locale = locales.includes(requestedLocale as (typeof locales)[number]) ? requestedLocale : 'en';
-  const slug = featureSlugs.includes(requestedSlug as FeatureSlug) ? requestedSlug as FeatureSlug : 'inventory-management';
+  if (!locales.includes(requestedLocale as (typeof locales)[number])) notFound();
+  if (!featureSlugs.includes(requestedSlug as FeatureSlug)) notFound();
+  const locale = requestedLocale;
+  const slug = requestedSlug as FeatureSlug;
   return <FeaturesPage locale={locale as 'en' | 'fa' | 'ar' | 'ku'} slug={slug} />;
 }

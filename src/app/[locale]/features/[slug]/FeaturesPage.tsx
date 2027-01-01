@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Boxes, Check, CreditCard, PackageCheck, ShoppingBag, Sparkles } from 'lucide-react';
 import Logo from '@/components/Logo';

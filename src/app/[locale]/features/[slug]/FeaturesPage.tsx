@@ -231,9 +231,31 @@ export default function FeaturesPage({ locale, slug }: { locale: Locale; slug: F
   const rtl = locale !== 'en';
   const otherPages = featureSlugs.filter((item) => item !== slug);
   const Icon = icons[slug];
+  const pageUrl = `https://selyacart.com/${locale}/features/${slug}`;
+  const pageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: page.title,
+    description: page.intro,
+    url: pageUrl,
+    inLanguage: locale,
+    isPartOf: { '@type': 'WebSite', name: 'SelyaCart', url: 'https://selyacart.com' },
+    about: { '@type': 'Thing', name: page.eyebrow },
+  };
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faqs.map(([question, answer]) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
 
   return (
     <main className={rtl ? 'site rtl features-page' : 'site features-page'} dir={rtl ? 'rtl' : 'ltr'}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <header className="site-header"><nav className="nav container" aria-label="Main navigation">
         <Link className="brand" href={'/' + locale}><Logo /><span>Selya<span className="brand-accent">Cart</span></span></Link>
         <div className="features-nav"><Link href={'/' + locale}>{t.home}</Link><Link href={'/' + locale + '/pricing'}>{t.pricing}</Link></div>

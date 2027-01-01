@@ -1,8 +1,31 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import './globals.css';
 
 const supportedLocales = ['en', 'fa', 'ar', 'ku'] as const;
 const baseUrl = 'https://selyacart.com';
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'SelyaCart',
+  url: baseUrl,
+  description:
+    'SelyaCart is an online commerce platform being developed to help businesses create and manage online stores.',
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'SelyaCart',
+  url: baseUrl,
+  inLanguage: ['en', 'fa', 'ar', 'ku'],
+  publisher: {
+    '@type': 'Organization',
+    name: 'SelyaCart',
+    url: baseUrl,
+  },
+};
 
 const seo = {
   en: {
@@ -47,6 +70,8 @@ export async function generateMetadata({
   const content = seo[locale];
 
   return {
+    metadataBase: new URL(baseUrl),
+    applicationName: 'SelyaCart',
     title: content.title,
     description: content.description,
     alternates: {
@@ -69,7 +94,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function LocaleLayout({
+export default async function LocaleRootLayout({
   children,
   params,
 }: {
@@ -83,8 +108,18 @@ export default async function LocaleLayout({
   const direction = ['fa', 'ar', 'ku'].includes(locale) ? 'rtl' : 'ltr';
 
   return (
-    <div lang={locale} dir={direction} className={direction === 'rtl' ? 'locale-shell rtl' : 'locale-shell'}>
-      {children}
-    </div>
+    <html lang={locale} dir={direction}>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        {children}
+      </body>
+    </html>
   );
 }

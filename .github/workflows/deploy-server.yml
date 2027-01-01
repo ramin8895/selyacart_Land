@@ -44,7 +44,7 @@ jobs:
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
           DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -eu
@@ -74,7 +74,7 @@ jobs:
           trap restart_on_error EXIT
 
           /usr/bin/pm2 stop selyacart-landing || true
-          npm install
+          npm install --no-package-lock
           npm run build
           /usr/bin/pm2 restart selyacart-landing --update-env
 

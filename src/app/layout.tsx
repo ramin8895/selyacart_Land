@@ -2,6 +2,28 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'SelyaCart',
+  url: 'https://selyacart.com',
+  description:
+    'SelyaCart is an online commerce platform being developed to help businesses create and manage online stores.',
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'SelyaCart',
+  url: 'https://selyacart.com',
+  inLanguage: ['en', 'fa', 'ar', 'ku'],
+  publisher: {
+    '@type': 'Organization',
+    name: 'SelyaCart',
+    url: 'https://selyacart.com',
+  },
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://selyacart.com'),
   title: {
@@ -29,7 +51,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

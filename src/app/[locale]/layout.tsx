@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import './globals.css';
+import '../globals.css';
 
 const supportedLocales = ['en', 'fa', 'ar', 'ku'] as const;
 const baseUrl = 'https://selyacart.com';

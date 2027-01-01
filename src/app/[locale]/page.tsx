@@ -21,7 +21,7 @@ const copy = {
     featuresSub: 'Spend less time switching between tools and more time building a store customers love.',
     featureItems: [
       ['Your online storefront', 'Create a polished shopping experience that puts your products and brand in the spotlight.'],
-      ['Product & inventory', 'Keep product details, variants, pricing, and stock organized in one workspace.'],
+      ['Product & inventory', 'Keep product information, pricing, and stock organized in one workspace.'],
       ['Orders in one place', 'Follow each order from checkout through fulfillment with a clearer workflow.'],
       ['Business insights', 'Understand store activity and sales trends with useful, easy-to-read insights.'],
       ['Reach more customers', 'Prepare your business to serve customers across markets and languages.'],
@@ -265,6 +265,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <section className="section container" id="features">
         <div className="section-heading"><span className="section-eyebrow">{t.featuresEyebrow}</span><h2>{t.featuresTitle}</h2><p>{t.featuresSub}</p></div>
         <div className="feature-grid">{t.featureItems.map(([title, desc], index) => { const Icon = featureIcons[index]; return <article className="feature-card" key={title}><span className="feature-icon"><Icon size={21} /></span><h3>{title}</h3><p>{desc}</p><span className="card-index">0{index + 1}</span></article>; })}</div>
+        <div className="feature-grid" aria-label="Explore detailed features">
+          {([
+            ['inventory-management', locale === 'fa' ? 'مدیریت موجودی' : locale === 'ar' ? 'إدارة المخزون' : locale === 'ku' ? 'بەڕێوەبردنی کۆگا' : 'Inventory management'],
+            ['order-management', locale === 'fa' ? 'مدیریت سفارش‌ها' : locale === 'ar' ? 'إدارة الطلبات' : locale === 'ku' ? 'بەڕێوەبردنی داواکارییەکان' : 'Order management'],
+            ['product-management', locale === 'fa' ? 'مدیریت محصولات' : locale === 'ar' ? 'إدارة المنتجات' : locale === 'ku' ? 'بەڕێوەبردنی بەرهەمەکان' : 'Product management'],
+            ['online-payments', locale === 'fa' ? 'پرداخت آنلاین' : locale === 'ar' ? 'المدفوعات عبر الإنترنت' : locale === 'ku' ? 'پارەدانی ئۆنلاین' : 'Online payments'],
+          ] as const).map(([slug, label]) => (
+            <Link className="feature-card" key={slug} href={`/${locale}/features/${slug}`}>
+              <h3>{label}</h3>
+              <span className="text-link">{locale === 'fa' ? 'اطلاعات بیشتر' : locale === 'ar' ? 'اعرف المزيد' : locale === 'ku' ? 'زیاتر بزانە' : 'Learn more'} <ArrowUpRight size={15} /></span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="how-section" id="how-it-works"><div className="container section">
